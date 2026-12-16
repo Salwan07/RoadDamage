@@ -74,7 +74,7 @@ edited = st.data_editor(
     },
     disabled=[c for c in df.columns if c != "status"] + ["foto"],
     hide_index=True,
-    use_container_width=True,
+    width="stretch",
 )
 if st.button("Simpan perubahan status", type="primary"):
     df = df.set_index("id")
@@ -100,3 +100,14 @@ if pick:
     b.table(r[CLASSES].rename("Jumlah"))
 
 st.download_button("Unduh rekap (CSV)", df.to_csv(index=False), "rekap_laporan.csv", "text/csv")
+
+st.divider()
+with st.expander("⚠️ Hapus semua laporan"):
+    st.write(f"Menghapus **{len(df)} laporan** beserta fotonya. Tindakan ini tidak bisa dibatalkan.")
+    confirm = st.checkbox("Saya yakin ingin menghapus semua laporan")
+    if st.button("Hapus semua laporan", type="primary", disabled=not confirm):
+        REPORT_CSV.unlink(missing_ok=True)
+        for img in (REPORT_DIR / "img").glob("*.jpg"):
+            img.unlink()
+        thumbnail.clear()
+        st.rerun()
