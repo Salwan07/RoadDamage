@@ -114,3 +114,4 @@ training/wandb/
 reports/
 models/*.pt
 training/*.pt
+.omc/
