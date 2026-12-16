@@ -6,7 +6,6 @@ ultralytics
 streamlit
 streamlit-webrtc
 av
-opencv-python-headless
 numpy
 Pillow
 requests
